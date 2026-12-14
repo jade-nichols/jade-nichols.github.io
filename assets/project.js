@@ -108,3 +108,31 @@
   a.innerHTML = 'Next<svg viewBox="0 0 29 10" aria-hidden="true"><path d="M0 5H21" fill="none"/><path d="M29 5 20 1.5V8.5Z" stroke="none"/></svg>';
   document.body.appendChild(a);
 })();
+
+// Balanced rows ([data-balance]): an image beside a paragraph. Shifts the split
+// between the two columns until the image is as tall as the text, so their tops
+// and bottoms line up at any window size. Stacked (one column) rows are left alone.
+(function () {
+  var rows = document.querySelectorAll('[data-balance]');
+  if (!rows.length) return;
+  function balance() {
+    rows.forEach(function (row) {
+      var img = row.querySelector('img'), txt = row.querySelector('.pj-text p');
+      row.style.gridTemplateColumns = '';
+      if (getComputedStyle(row).gridTemplateColumns.split(' ').length < 2) return;
+      var lo = 0.35, hi = 0.72;
+      for (var i = 0; i < 16; i++) {
+        var mid = (lo + hi) / 2;
+        row.style.gridTemplateColumns = mid + 'fr ' + (1 - mid) + 'fr';
+        // A wider image column narrows the text, which grows taller faster than the image does.
+        if (img.getBoundingClientRect().height < txt.getBoundingClientRect().height) hi = mid; else lo = mid;
+      }
+      row.style.gridTemplateColumns = lo + 'fr ' + (1 - lo) + 'fr';
+    });
+  }
+  var t;
+  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(balance, 60); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(balance);
+  window.addEventListener('load', balance);
+  balance();
+})();
