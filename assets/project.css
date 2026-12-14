@@ -539,7 +539,11 @@ html { overflow-x: clip; }
 .pj-section .pj-wr-key { font-size: min(13px, calc((100cqi - 2 * var(--gap)) / 78)); }
 .pj-wr-concept { margin-top: calc(1.5 * var(--gap)); }
 @container (max-width: 759px) { .pj-section .pj-wr-key { font-size: min(13px, calc((100cqi - var(--gap)) / 39)); } }
-.pj-wr-collage { padding: calc(1.5 * var(--gap)) 0; }
+/* The caption hangs below the collage so the paragraph beside it can end exactly at the image's bottom edge. */
+.pj-wr-collage { position: relative; margin: calc(1.5 * var(--gap)) 0 calc(1.5 * var(--gap) + 1.5em); }
+.pj-wr-collage figcaption { position: absolute; top: 100%; left: 0; }
+.pj-wr-context .pj-text { align-self: end; margin-bottom: calc(1.5 * var(--gap) + 1.5em); }
+.pj-wr-context .pj-text p:last-child { margin-bottom: 0; }
 .pj-wr-key { display: flex; flex-wrap: wrap; gap: .4em 1.6em; font-size: max(calc(15 * var(--u)), 13px); line-height: 1.4; color: #6f6f6f; }
 /* Pairs sized by each image's shape so both are the same height. */
 .pj-wr-pair { display: grid; gap: var(--gap); align-items: start; }
@@ -547,7 +551,7 @@ html { overflow-x: clip; }
 .pj-wr-pair-sketch { grid-template-columns: 1.564fr 2.219fr; align-items: center; }
 @container (max-width: 599px) {
   .pj-wr-context { grid-template-columns: 1fr; }
-  .pj-wr-context .pj-text { order: -1; }
+  .pj-wr-context .pj-text { order: -1; margin-bottom: 0; }
 }
 @media (max-width: 759px), (max-aspect-ratio: 1/1) {
   .pj-wr-pair-eco, .pj-wr-pair-sketch { grid-template-columns: 1fr; }
