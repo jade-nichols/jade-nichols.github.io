@@ -157,7 +157,8 @@ figcaption, .pj-credit {
 
 /* Text beside an image. */
 .pj-split { display: grid; grid-template-columns: 36% 1fr; gap: var(--gap); align-items: start; }
-.pj-contribution { max-width: 44em; }
+/* Text with no image beside it fills the column. */
+.pj-contribution { max-width: none; }
 .pj-split-reverse { grid-template-columns: 1fr 42%; margin-top: calc(var(--gap) / 2); }
 
 .pj-grid-2, .pj-grid-3, .pj-grid-photos { display: grid; gap: var(--gap); }
