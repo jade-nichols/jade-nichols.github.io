@@ -275,6 +275,8 @@ html { overflow-x: clip; }
 /* A subheading between figures in a section. */
 .pj-subhead { margin-top: calc(2.5 * var(--gap)); }
 .pj-subhead + .pj-bleed { margin-top: .4em; }
+/* A sub-heading right under a section heading sits closer to it. */
+.pj-section h2 + .pj-subhead { margin-top: calc(1.25 * var(--gap)); }
 
 /* Four small maps in a row. */
 .pj-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); }
@@ -524,7 +526,7 @@ html { overflow-x: clip; }
 .pj-wr-flood i { transform: rotate(45deg) scale(.85); }
 .pj-wr-key i { border-radius: 50%; }
 /* Small bold label (Flood Analysis, Ecology, Design Concept...), set above its image. */
-.pj-section .pj-label { margin: 0 0 .7em; font-size: max(calc(15 * var(--u)), 13px); font-weight: 600; line-height: 1.3; }
+.pj-section .pj-label { margin: 0 0 .6em; font-size: 1em; font-weight: 600; }
 .pj-wr-key { margin-top: 1em; }
 .pj-wr-collage { padding: calc(1.5 * var(--gap)) 12%; }
 .pj-wr-key { display: flex; flex-wrap: wrap; gap: .4em 1.6em; font-size: max(calc(15 * var(--u)), 13px); line-height: 1.4; color: #6f6f6f; }
