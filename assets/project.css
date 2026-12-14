@@ -528,7 +528,7 @@ html { overflow-x: clip; }
 /* Small bold label (Flood Analysis, Ecology, Design Concept...), set above its image. */
 .pj-section .pj-label { margin: 0 0 .6em; font-size: 1em; font-weight: 600; }
 .pj-wr-key { margin-top: 1em; }
-.pj-wr-collage { padding: calc(1.5 * var(--gap)) 12%; }
+.pj-wr-collage { padding: calc(1.5 * var(--gap)) 24% calc(1.5 * var(--gap)) 0; }
 .pj-wr-key { display: flex; flex-wrap: wrap; gap: .4em 1.6em; font-size: max(calc(15 * var(--u)), 13px); line-height: 1.4; color: #6f6f6f; }
 /* Pairs sized by each image's shape so both are the same height. */
 .pj-wr-pair { display: grid; gap: var(--gap); align-items: start; }
