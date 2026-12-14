@@ -543,6 +543,7 @@ html { overflow-x: clip; }
 .pj-wr-collage { position: relative; margin: calc(1.5 * var(--gap)) 0 calc(1.5 * var(--gap) + 1.5em); }
 .pj-wr-collage figcaption { position: absolute; top: 100%; left: 0; }
 .pj-wr-context .pj-text { align-self: end; margin-bottom: calc(1.5 * var(--gap) + 1.5em); }
+.pj-wr-context.is-unbalanced .pj-text { align-self: start; margin-top: calc(1.5 * var(--gap)); }
 .pj-wr-context .pj-text p:last-child { margin-bottom: 0; }
 .pj-wr-key { display: flex; flex-wrap: wrap; gap: .4em 1.6em; font-size: max(calc(15 * var(--u)), 13px); line-height: 1.4; color: #6f6f6f; }
 /* Pairs sized by each image's shape so both are the same height. */
