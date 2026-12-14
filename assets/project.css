@@ -538,7 +538,7 @@ html { overflow-x: clip; }
 .pj-section .pj-wr-key { font-size: min(13px, calc((100cqi - 2 * var(--gap)) / 78)); }
 .pj-wr-concept { margin-top: calc(1.5 * var(--gap)); }
 @container (max-width: 759px) { .pj-section .pj-wr-key { font-size: min(13px, calc((100cqi - var(--gap)) / 39)); } }
-.pj-wr-collage { padding: calc(1.5 * var(--gap)) 24% calc(1.5 * var(--gap)) 0; }
+.pj-wr-collage { padding: calc(1.5 * var(--gap)) 0; }
 .pj-wr-key { display: flex; flex-wrap: wrap; gap: .4em 1.6em; font-size: max(calc(15 * var(--u)), 13px); line-height: 1.4; color: #6f6f6f; }
 /* Pairs sized by each image's shape so both are the same height. */
 .pj-wr-pair { display: grid; gap: var(--gap); align-items: start; }
