@@ -84,13 +84,14 @@
 // to the following project in the menu's order (the last one loops to the first).
 (function () {
   var order = [
+    ['woodland-rest', 'Woodland Rest'],
     ['greitzer-memorial-park', 'Greitzer Memorial Park'],
     ['before-the-stadium', 'Before the Stadium'],
     ['reconnecting-across-chester', 'Reconnecting Across Chester'],
     ['mcda-for-the-opc', 'MCDA for the OPC'],
-    ['synergy', 'Synergy: A Social Wellness Hub'],
+    // Archived; uncomment to bring back: ['synergy', 'Synergy: A Social Wellness Hub'],
     ['complete-ing-south-main', 'Complete-ing South Main'],
-    ['event-emissions', 'Emissions Calculator'],
+    // Archived; uncomment to bring back: ['event-emissions', 'Emissions Calculator'],
     ['third-rail', 'Third Rail'],
     ['spomen-dom', 'Spomen Dom']
   ];

@@ -514,3 +514,25 @@ html { overflow-x: clip; }
 @media not ((hover: hover) and (pointer: fine)) { .pj-hint.pj-hint-all { display: block; } }
 /* The Greitzer intro keeps its narrow clipping beside the text until the column is small. */
 @container (max-width: 599px) { .pj-intro { grid-template-columns: 1fr; } }
+
+/* Woodland Rest: images on the left of the context text, text first when stacked. */
+.pj-wr-context { display: grid; grid-template-columns: 1.2fr 1fr; gap: calc(1.5 * var(--gap)); align-items: start; }
+.pj-wr-context .pj-text { max-width: 44em; }
+.pj-wr-flood { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--gap) / 1.5) calc(var(--gap) / 2); }
+.pj-wr-flood figcaption, .pj-wr-key li { display: flex; align-items: center; gap: .55em; }
+.pj-wr-flood i, .pj-wr-key i { flex: none; width: .8em; height: .8em; background: var(--c); }
+.pj-wr-flood i { transform: rotate(45deg) scale(.85); }
+.pj-wr-key i { border-radius: 50%; }
+.pj-wr-key-title { margin: 1.4em 0 .5em; font-size: max(calc(15 * var(--u)), 13px); font-weight: 600; }
+.pj-wr-key { display: flex; flex-wrap: wrap; gap: .4em 1.6em; font-size: max(calc(15 * var(--u)), 13px); line-height: 1.4; color: #6f6f6f; }
+/* Pairs sized by each image's shape so both are the same height. */
+.pj-wr-pair { display: grid; gap: var(--gap); align-items: start; }
+.pj-wr-pair-eco { grid-template-columns: 1.469fr 1.721fr; }
+.pj-wr-pair-sketch { grid-template-columns: 1.564fr 2.219fr; align-items: center; }
+@container (max-width: 899px) {
+  .pj-wr-context { grid-template-columns: 1fr; }
+  .pj-wr-context .pj-text { order: -1; }
+}
+@media (max-width: 759px), (max-aspect-ratio: 1/1) {
+  .pj-wr-pair-eco, .pj-wr-pair-sketch { grid-template-columns: 1fr; }
+}
