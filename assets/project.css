@@ -561,3 +561,5 @@ html { overflow-x: clip; }
   .pj-section .pj-wr-key { font-size: 12px; }
   .pj-wr-flood figure i { margin-top: .3em; }
 }
+/* Ecology follows the intro a little closer than a normal section break. */
+.pj-section + .pj-section.pj-wr-tight { margin-top: max(calc(90 * var(--u)), 48px); }
