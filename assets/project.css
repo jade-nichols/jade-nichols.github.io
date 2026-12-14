@@ -520,7 +520,7 @@ html { overflow-x: clip; }
 
 /* Woodland Rest: images on the left of the context text, text first when stacked. */
 .pj-wr-context { display: grid; grid-template-columns: 1.2fr 1fr; gap: calc(1.5 * var(--gap)); align-items: start; }
-.pj-wr-context .pj-text { max-width: 44em; }
+.pj-wr-context .pj-text { max-width: none; }
 .pj-wr-flood { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--gap) / 1.5) calc(var(--gap) / 1.5); }
 /* Map labels shrink with the maps so each stays on one line. */
 .pj-wr-flood figure figcaption { align-items: center; white-space: nowrap; font-size: min(13px, calc((100cqi - 2 * var(--gap)) / 78)); }
@@ -545,7 +545,7 @@ html { overflow-x: clip; }
 .pj-wr-pair { display: grid; gap: var(--gap); align-items: start; }
 .pj-wr-pair-eco { grid-template-columns: 1.469fr 1.721fr; }
 .pj-wr-pair-sketch { grid-template-columns: 1.564fr 2.219fr; align-items: center; }
-@container (max-width: 899px) {
+@container (max-width: 599px) {
   .pj-wr-context { grid-template-columns: 1fr; }
   .pj-wr-context .pj-text { order: -1; }
 }
