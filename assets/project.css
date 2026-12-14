@@ -523,7 +523,10 @@ html { overflow-x: clip; }
 .pj-wr-flood i, .pj-wr-key i { flex: none; width: .8em; height: .8em; background: var(--c); }
 .pj-wr-flood i { transform: rotate(45deg) scale(.85); }
 .pj-wr-key i { border-radius: 50%; }
-.pj-wr-key-title { margin: 1.4em 0 .5em; font-size: max(calc(15 * var(--u)), 13px); font-weight: 600; }
+/* Small bold label (Flood Analysis, Ecology, Design Concept...), set above its image. */
+.pj-section .pj-label { margin: 0 0 .7em; font-size: max(calc(15 * var(--u)), 13px); font-weight: 600; line-height: 1.3; }
+.pj-wr-key { margin-top: 1em; }
+.pj-wr-collage { padding: calc(1.5 * var(--gap)) 12%; }
 .pj-wr-key { display: flex; flex-wrap: wrap; gap: .4em 1.6em; font-size: max(calc(15 * var(--u)), 13px); line-height: 1.4; color: #6f6f6f; }
 /* Pairs sized by each image's shape so both are the same height. */
 .pj-wr-pair { display: grid; gap: var(--gap); align-items: start; }
