@@ -109,25 +109,30 @@
   document.body.appendChild(a);
 })();
 
-// Balanced rows ([data-balance]): an image beside a paragraph. Shifts the split
-// between the two columns until the image is as tall as the text, so their tops
-// and bottoms line up at any window size. Stacked (one column) rows are left alone.
+// Balanced rows ([data-balance]): a large image beside a paragraph. The image keeps
+// its column; the paragraph's line spacing (1.35 to 1.9), and only if that is not
+// enough its size (down to 14px), adjust so the text is as tall as the image and
+// their tops and bottoms line up. Stacked (one column) rows are left alone.
 (function () {
   var rows = document.querySelectorAll('[data-balance]');
   if (!rows.length) return;
+  function search(lo, hi, apply, tooTall) {
+    for (var i = 0; i < 14; i++) { var mid = (lo + hi) / 2; apply(mid); if (tooTall()) hi = mid; else lo = mid; }
+    apply(lo); return lo;
+  }
   function balance() {
     rows.forEach(function (row) {
-      var img = row.querySelector('img'), txt = row.querySelector('.pj-text p');
-      row.style.gridTemplateColumns = '';
+      var img = row.querySelector('img'), p = row.querySelector('.pj-text p');
+      p.style.lineHeight = ''; p.style.fontSize = '';
       if (getComputedStyle(row).gridTemplateColumns.split(' ').length < 2) return;
-      var lo = 0.35, hi = 0.72;
-      for (var i = 0; i < 16; i++) {
-        var mid = (lo + hi) / 2;
-        row.style.gridTemplateColumns = mid + 'fr ' + (1 - mid) + 'fr';
-        // A wider image column narrows the text, which grows taller faster than the image does.
-        if (img.getBoundingClientRect().height < txt.getBoundingClientRect().height) hi = mid; else lo = mid;
+      var target = img.getBoundingClientRect().height;
+      var tooTall = function () { return p.getBoundingClientRect().height > target; };
+      var lh = search(1.35, 1.9, function (v) { p.style.lineHeight = v; }, tooTall);
+      if (tooTall() || lh <= 1.36) {
+        var base = parseFloat(getComputedStyle(p).fontSize);
+        p.style.lineHeight = 1.45;
+        if (tooTall()) search(14, base, function (v) { p.style.fontSize = v + 'px'; }, tooTall);
       }
-      row.style.gridTemplateColumns = lo + 'fr ' + (1 - lo) + 'fr';
     });
   }
   var t;
