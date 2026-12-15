@@ -7,6 +7,11 @@
   var back = document.querySelector('.sk-back');
   var KEY = 'projects-open';
 
+  // Projects opened from here start with their side panel closed (assets/panel.js).
+  window.addEventListener('pageshow', function () {
+    try { sessionStorage.removeItem('panel-open'); } catch (e) {}
+  });
+
   function remember(open) {
     try { sessionStorage.setItem(KEY, open ? '1' : '0'); } catch (e) {}
   }

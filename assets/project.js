@@ -4,14 +4,12 @@
   var more = document.querySelector('.more');
   var title = document.getElementById('title');
   var cover = document.querySelector('.cover-image');
-  var back = document.querySelector('.back');
+  var bar = document.querySelector('.panel-bar');
   if (!more || !title || !cover) return;
 
-  // On phones Back is a bar across the top, and the cover must end beneath it.
+  // On phones the panel button sits in a bar across the top; stop beneath it.
   function topInset() {
-    var b = back.getBoundingClientRect();
-    var c = cover.getBoundingClientRect();
-    return b.right > c.left ? b.bottom : 0;
+    return bar ? bar.offsetHeight : 0;
   }
 
   // A new click, or the reader scrolling, takes over from a glide in progress.
@@ -78,35 +76,6 @@
     img.addEventListener('mouseleave', function () { if (lens) lens.classList.remove('on'); });
     img.style.cursor = 'zoom-in';
   });
-})();
-
-// Next project: a fixed link in the bottom right, styled like Back, that goes
-// to the following project in the menu's order (the last one loops to the first).
-(function () {
-  var order = [
-    ['woodland-rest', 'Woodland Rest'],
-    ['greitzer-memorial-park', 'Greitzer Memorial Park'],
-    ['before-the-stadium', 'Before the Stadium'],
-    ['reconnecting-across-chester', 'Reconnecting Across Chester'],
-    ['mcda-for-the-opc', 'MCDA for the OPC'],
-    // Archived; uncomment to bring back: ['synergy', 'Synergy: A Social Wellness Hub'],
-    ['complete-ing-south-main', 'Complete-ing South Main'],
-    // Archived; uncomment to bring back: ['event-emissions', 'Emissions Calculator'],
-    ['third-rail', 'Third Rail'],
-    ['spomen-dom', 'Spomen Dom']
-  ];
-  var here = location.pathname.split('/').filter(Boolean);
-  var slug = here[here.length - 1];
-  var i = order.findIndex(function (p) { return p[0] === slug; });
-  if (i < 0) return;
-  var next = order[(i + 1) % order.length];
-  var a = document.createElement('a');
-  a.className = 'next';
-  a.href = '../' + next[0] + '/';
-  a.title = 'Next project: ' + next[1];
-  a.setAttribute('aria-label', 'Next project: ' + next[1]);
-  a.innerHTML = 'Next<svg viewBox="0 0 29 10" aria-hidden="true"><path d="M0 5H21" fill="none"/><path d="M29 5 20 1.5V8.5Z" stroke="none"/></svg>';
-  document.body.appendChild(a);
 })();
 
 // Balanced rows ([data-balance]): a large image beside a paragraph. The image keeps

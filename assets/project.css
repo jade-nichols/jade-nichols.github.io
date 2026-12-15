@@ -6,40 +6,87 @@
 :root { --h: 100vh; }
 @supports (height: 100dvh) { :root { --h: 100dvh; } }
 
+/* The side panel (assets/panel.js). --open runs from 0 (closed, the project
+   centred) to 1 (open, the project moved right); the button, the column and the
+   full-bleed images are all placed from it, so they move as one. */
+@property --open { syntax: "<number>"; inherits: true; initial-value: 0; }
+
 body {
   --u: min(calc(100vw / 2000), calc((var(--h) - 56px) / 1125)); /* 56px: room for the team line and a two-line title */
-  --left: calc(287 * var(--u) + (100vw - 2000 * var(--u)) / 2);
+  --open: 0;
+  --off: calc((100vw - 2000 * var(--u)) / 2);
   --col: calc(1232 * var(--u));
+  --panel-fs: max(calc(25 * var(--u)), 16px);
+  --panel-left: calc(64 * var(--u) + var(--off));
+  /* The vertical line's place when open: the mockup's, or clear of the longest
+     project name when the type has reached its smallest size. */
+  --panel-edge: max(calc(419 * var(--u) + var(--off)), calc(var(--panel-left) + 14.2 * var(--panel-fs)));
+  --left-closed: calc(384 * var(--u) + var(--off));
+  --left-open: max(calc(499 * var(--u) + var(--off)), calc(var(--panel-edge) + 60 * var(--u)));
+  --left: calc(var(--left-closed) + (var(--left-open) - var(--left-closed)) * var(--open));
+  /* Where full-bleed images start: the window's edge, or beside the open panel. */
+  --bleed: calc((var(--panel-edge) + 40 * var(--u)) * var(--open));
 }
+.panel-open body { --open: 1; }
+.panel-anim body { transition: --open 650ms var(--ease); }
 
-/* Back stays put while the page scrolls. */
-.back {
+/* The button: a vertical line with an arrow. The line slides across while the
+   arrow fades out on one side and back in on the other, facing the other way. */
+.panel-toggle {
+  --line-closed: calc(46 * var(--u) + var(--off));
   position: fixed;
-  z-index: 2;
-  top: calc(80 * var(--u));
-  left: calc(62 * var(--u) + (100vw - 2000 * var(--u)) / 2);
-  display: inline-flex;
-  align-items: center;
-  border-bottom: 1px solid transparent;
-  font-size: max(calc(25 * var(--u)), 16px);
-  line-height: 1.44;
+  z-index: 4;
+  top: calc(81 * var(--u));
+  left: calc(var(--line-closed) + (var(--panel-edge) - var(--line-closed)) * var(--open));
+  width: 1px;
+  height: max(calc(28 * var(--u)), 20px);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: var(--panel-fs);
+  cursor: pointer;
 }
-/* Next project: the mirror of Back, fixed in the bottom right. */
-.next {
+/* A white halo, invisible on the page, keeps the button readable over full-bleed maps. */
+.panel-toggle { filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 3px #fff); }
+.panel-toggle::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: max(calc(2.5 * var(--u)), 1.5px); background: currentColor; }
+/* A comfortable area to click, on the arrow's side. */
+.panel-toggle::after { content: ""; position: absolute; top: -12px; bottom: -12px; left: -12px; width: calc(1.6em + 24px); }
+.panel-open .panel-toggle::after { left: auto; right: -12px; }
+.panel-toggle svg { position: absolute; top: 50%; width: 1.16em; height: .4em; margin-top: -.2em; overflow: visible; fill: currentColor; stroke: currentColor; }
+.panel-arrow-open { left: .42em; }
+.panel-arrow-close { right: .36em; opacity: 0; }
+.panel-open .panel-arrow-open { opacity: 0; }
+.panel-open .panel-arrow-close { opacity: 1; }
+.panel-anim .panel-toggle svg { transition: opacity 200ms linear; }
+.panel-anim.panel-open .panel-arrow-close,
+.panel-anim:not(.panel-open) .panel-arrow-open { transition: opacity 300ms linear 450ms; }
+
+.panel {
   position: fixed;
-  z-index: 2;
-  bottom: calc(80 * var(--u));
-  right: calc(62 * var(--u) + (100vw - 2000 * var(--u)) / 2);
-  display: inline-flex;
-  align-items: center;
-  border-bottom: 1px solid transparent;
-  font-size: max(calc(25 * var(--u)), 16px);
-  line-height: 1.44;
+  z-index: 3;
+  top: calc(170 * var(--u));
+  left: var(--panel-left);
+  max-height: calc(var(--h) - 170 * var(--u));
+  overflow-y: auto;
+  font-size: var(--panel-fs);
+  line-height: 1.5;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
 }
-.next svg { display: block; overflow: visible; width: 1.16em; height: .4em; margin-left: .84em; fill: currentColor; stroke: currentColor; }
-.back:hover, .more:hover, .next:hover { border-bottom-color: currentColor; }
-.back svg { width: 1.16em; height: .4em; margin-right: .84em; }
-.back svg, .more svg { display: block; overflow: visible; fill: currentColor; stroke: currentColor; }
+.panel-open .panel { opacity: 1; visibility: visible; }
+.panel-anim .panel { transition: opacity 180ms linear, visibility 0s linear 180ms; }
+.panel-anim.panel-open .panel { transition: opacity 400ms linear 400ms, visibility 0s linear 400ms; }
+.panel a, .panel span { display: inline-block; text-underline-offset: .18em; }
+.panel-home, .panel-title { font-size: inherit; font-weight: 400; }
+.panel-home:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.panel-title { margin-top: 2em; }
+.panel-list a { color: #999; }
+.panel-list a:hover, .panel-list a:focus-visible { color: var(--ink); }
+
+.more:hover { border-bottom-color: currentColor; }
+.more svg { display: block; overflow: visible; fill: currentColor; stroke: currentColor; }
 
 .project { padding: calc(81 * var(--u)) 0 0 var(--left); }
 
@@ -91,20 +138,16 @@ body {
 /* Room below the cover so More can bring the title to the top. */
 .project-body { min-height: var(--h); }
 
-/* Phones and portrait tablets: one column, Back in a bar across the top. */
+/* Phones and portrait tablets: one column, the panel button in a bar across the top,
+   and the panel covers the whole page. */
 @media (max-width: 759px), (max-aspect-ratio: 1/1) {
   body { --pad: 24px; }
-  .back {
-    top: 0;
-    left: 0;
-    right: 0;
-    padding: 14px var(--pad);
-    background: #fff;
-    border-bottom: 0;
-  }
-  .back:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
-  .next { bottom: 0; right: 0; padding: 12px var(--pad); background: #fff; border-bottom: 0; font-size: 16px; }
-  .next:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+  .panel-bar { position: fixed; z-index: 4; top: 0; left: 0; right: 0; height: 52px; background: #fff; }
+  .panel-toggle { --line-closed: var(--pad); --panel-edge: calc(100vw - var(--pad) - 2px); top: 16px; height: 20px; }
+  .panel-toggle::after { top: -16px; bottom: -16px; }
+  .panel { inset: 0; max-height: none; padding: 88px var(--pad) 40px; background: #fff; font-size: 20px; line-height: 1.8; white-space: normal; }
+  .panel-title { margin-top: 1.2em; }
+  .panel-open { overflow: hidden; }
   .project { padding: 64px var(--pad) 0; }
   .cover { width: 100%; }
   .project-title { margin-top: 24px; font-size: clamp(26px, 7vw, 40px); scroll-margin-top: 64px; }
@@ -253,9 +296,9 @@ figcaption, .pj-credit {
 .pj-site-text img { max-width: 420px; }
 .pj-points { margin-top: 1.4em; padding-left: 1.1em; list-style: disc; }
 .pj-points li + li { margin-top: .6em; }
-/* Full bleed: the image spans the whole window, edge to edge. */
+/* Full bleed: the image spans the whole window, edge to edge (up to the side panel when it is open). */
 html { overflow-x: clip; }
-.project-body .pj-bleed { width: 100vw; max-width: none; margin-left: calc(-1 * var(--left)); }
+.project-body .pj-bleed { width: calc(100vw - var(--bleed)); max-width: none; margin-left: calc(var(--bleed) - var(--left)); }
 
 /* Space above a figure that follows text. */
 .pj-gap-top { margin-top: calc(1.5 * var(--gap)); }
@@ -456,7 +499,7 @@ html { overflow-x: clip; }
   .pj-swot { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
   .pj-care, .pj-key { grid-template-columns: 1fr; }
   .pj-before-after > figure:first-child img { max-width: 60%; }
-  .project-body .pj-bleed { margin-left: calc(-1 * var(--pad)); }
+  .project-body .pj-bleed { width: 100vw; margin-left: calc(-1 * var(--pad)); }
   .pj-grid-3 { grid-template-columns: 1fr; gap: 48px; }
   .pj-grid-3.pj-maps { grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .pj-maps .pj-legend { font-size: 11px; }

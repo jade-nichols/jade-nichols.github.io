@@ -15,7 +15,7 @@ Visual reference: `_source/home_mockup_1.jpg`, `home_mockup_2.jpg`, `about_mocku
 - A no-scroll page: the Cypress sketch fills the window, with the name, pronouns, and menu (About, Projects, Sketching) in the gap.
 - **About:** the right side of the sketch crossfades into the about section at `/#about`; the left sketch and the menu stay visible. Clicking the name replaces About with the sketch again.
 - **Projects:** a smooth dropdown opens with every project, whether the sketch or the about section is showing. `+` becomes `v` when open. Coming back from a project reopens the list. Order: Woodland Rest, Greitzer Memorial Park, Before the Stadium, Reconnecting Across Chester, MCDA for the OPC, Complete-ing South Main, Third Rail, Spomen Dom.
-- **Archived projects:** Synergy and Emissions Calculator are hidden from the menu and the Next order but their pages stay in place. To bring one back, uncomment its line in `index.html` and in the `order` list in `assets/project.js`.
+- **Archived projects:** Synergy and Emissions Calculator are hidden from the home menu and the side panel but their pages stay in place. To bring one back, uncomment its line in `index.html` and in the `projects` list in `assets/panel.js`.
 - Hovering a project line underlines it with a thin light grey line. Clicking opens that project's own page at its own URL, in the same tab.
 - **About section:** bio, contact, CV link. Email underlines on hover and opens a draft to Jade (`mailto:`). LinkedIn underlines on hover and opens in a new tab. "Access CV" is always underlined and opens the CV in a new tab.
 - **Bio:** the site uses the longer mockup version, not `_source/Bio.txt`.
@@ -41,16 +41,16 @@ Visual reference: `_source/sketching_land_mockup.jpg`, `_source/sketch_pg1_mocku
 - **Rows of single sketches** follow pages 1 and 2, three per row, alternating three vertical and three horizontal, then a final row of two horizontal pen sketches (`sk-pair`, same overall width). They come from `_source/Sketching/sketches png/`, cleaned to black and white with similar line weights (`assets/sketching-3a.png` onward). Most are pencil: keep their grey tones and detail, only whitening the paper, smudges and scan edges. Pen drawings can go pure black and white. Don't make them too dark.
 
 ### Project pages (`/projects/<project-name>/`)
-- **Back (top left):** goes to home and stays in the same position while scrolling. On hover, the arrow and the word are both underlined.
+- **Side panel (top left):** replaces Back and Next. A fixed button (vertical line and arrow) opens a menu: Home (black, underlines on hover), Projects (a black title, not a link), and the project list (light grey, black on hover; the current project is black and not clickable). The line slides right, the arrow fades out and back in facing the other way, the project slides over slightly, then the text fades in. Closed, the project is centered. Built by `assets/panel.js`, styled in `assets/project.css` from Jade's mockups.
+- **Panel state:** opening a project from the panel keeps it open; opening one from the home page starts closed (`home.js` clears the `panel-open` value). Full-bleed images start beside the panel while it is open. On phones and portrait windows the menu covers the page and always starts closed.
 - **Cover section:** cover image (16:9), project title, type, location, date. Size the cover to the window height so the title and More stay visible without scrolling.
 - **Deliverable link, opens in a new tab, where a project has one:**
   - Full report or paper: Johnson City, Pietralata, MCDA
   - Sketchfab link (https://skfb.ly/o8yCw), plus an embedded 3D viewer on the page: Spomen Dom
   - Full presentation deck: Chester (Synergy has none, by choice)
 - **Team line:** under the date and above any deliverable link, a small light grey semi-bold line (`.project-team`): "Collaborators: …" listing teammates, or "Solo project". Large teams name the co-manager plus a count.
-- **Next (bottom right):** mirrors Back, fixed while scrolling, links to the next project in menu order (the last loops to the first). Added by `assets/project.js`; update its list if projects change.
 - **Icons and link previews:** every page has the JN tab icon (`assets/favicon-32.png`, `icon-512.png`, `apple-touch-icon.png`, drawn in Albert Sans) and Open Graph tags using its title, description and cover image.
-- **More (right side):** scrolls down past the whole cover section (image, title, type, location, date) so the intro text is the first thing on screen, at any screen size. Normal scrolling also works. Unlike Back, More does not follow the scroll.
+- **More (right side):** scrolls down past the whole cover section (image, title, type, location, date) so the intro text is the first thing on screen, at any screen size. Normal scrolling also works. Unlike the panel button, More does not follow the scroll.
 - **Project content:** loosely based on the project's pages in `_source/Jade Nichols Urban Planning and Design Portfolio.pdf`, with its text copied verbatim (including captions and collaborator credits). Images, maps, and diagrams come from the project's `_source` folder, chosen and organized in the site's style. Greitzer is the reference example.
 - **Headings and labels:** never all caps, even where the portfolio uses them. Capitalize only the first letter of each main word ("Crash Heatmap", "Before"). This includes text baked into images: crop it out and set it as page text instead.
 - **Map titles** sit just above that map's key, not centered over the map.
